@@ -22,12 +22,6 @@
   width: 96px;
   height: auto;
 }
-.dialog .about-dialog__close {
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border-radius: 50%;
-}
 .about-dialog p {
   line-height: 1.65;
 }

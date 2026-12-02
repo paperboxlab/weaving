@@ -83,7 +83,11 @@
   <header class="about-dialog__heading">
     <h2 id="about-name"><img src="/weave-wordmark.svg" alt="{{t:app.name}}" width="96"></h2>
     <form method="dialog">
-      <button class="button dialog__button about-dialog__close" aria-label="{{t:common.close}}" type="submit" autofocus>×</button>
+      <button class="button button--close" type="submit" aria-label="{{t:common.close}}" autofocus>
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+          <path d="M7 7l10 10M17 7 7 17"/>
+        </svg>
+      </button>
     </form>
   </header>
   <p class="about-dialog__tagline">{{t:about.tagline}}</p>
@@ -188,7 +192,7 @@
   <div class="settings-panel__heading">
     <h2 id="settings-title">{{t:settings.title}}</h2>
     <form method="dialog">
-      <button class="settings-panel__close" type="submit" aria-label="{{t:settings.close}}" autofocus>
+      <button class="button button--close" type="submit" aria-label="{{t:settings.close}}" autofocus>
         <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
           <path d="M7 7l10 10M17 7 7 17"/>
         </svg>

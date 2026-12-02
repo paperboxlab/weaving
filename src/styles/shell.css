@@ -66,21 +66,6 @@ body {
   margin: 0;
   height: 34px;
 }
-.settings-panel__close {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--frame-color);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--control-ink);
-  cursor: pointer;
-}
-.settings-panel__close:hover {
-  background: var(--control-tint);
-}
 .site-header__settings {
   position: absolute;
   inset-block-start: var(--settings-button-top);
