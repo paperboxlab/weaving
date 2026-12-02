@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="{{locale}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{t:app.description}}">
+<title>{{t:app.pageTitle}}</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="{{t:app.name}}">
+<meta property="og:title" content="{{t:app.pageTitle}}">
+<meta property="og:description" content="{{t:app.description}}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{t:app.pageTitle}}">
+<meta name="twitter:description" content="{{t:app.description}}">
+<link rel="icon" type="image/svg+xml" href="/src/assets/weaving-note-mark.svg">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <button id="open-about" class="site-header__mark" type="button" aria-label="{{t:about.open}}" title="{{t:about.open}}" aria-haspopup="dialog" aria-controls="about-app">
+    <img src="/src/assets/weaving-note-mark.svg" width="25" height="20" alt="{{t:app.name}}">
+  </button>
+  <div class="file-toolbar" role="group" aria-label="{{t:file.toolbar}}">
+    <button id="new-note" type="button" aria-haspopup="dialog" aria-controls="new-weaving-note" class="button file-toolbar__button">{{t:file.new}}</button>
+    <button id="open-file" type="button" class="button file-toolbar__button">{{t:file.open}}</button>
+    <button id="save-file" type="button" class="button file-toolbar__button">{{t:file.save}}</button>
+    <button id="open-versions" type="button" aria-haspopup="dialog" aria-controls="version-history" class="button file-toolbar__button">{{t:version.title}}</button>
+    <button id="share-file" type="button" aria-haspopup="dialog" aria-controls="share-weaving-note" class="button file-toolbar__button">{{t:share.button}}</button>
+    <a id="write-new-note" hidden class="file-toolbar__new-link">{{t:file.writeNew}}</a>
+  </div>
+  <button id="open-settings" type="button" aria-label="{{t:settings.title}}" title="{{t:settings.title}}" aria-haspopup="dialog" aria-controls="settings-panel" class="site-header__settings">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+      <path d="M4 7h5m4 0h7M4 12h9m4 0h3M4 17h2m4 0h10"/>
+      <circle cx="11" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/>
+    </svg>
+  </button>
+</header>
+<main>
+  <p id="shared-status" role="status" hidden class="weaving-note__shared-status"></p>
+  <section class="weaving-note" aria-label="{{t:editor.paper}}">
+    <div class="weaving-note__heading">
+      <button id="start-writing" type="button" hidden class="weaving-note__start">{{t:editor.start}}</button>
+      <div class="weaving-note__controls">
+        <label for="format">{{t:editor.paper}}</label>
+        <select id="format" class="weaving-note__format">
+          <option value="200">{{t:editor.format200}}</option>
+          <option value="100">{{t:editor.format100}}</option>
+          <option value="400">{{t:editor.format400}}</option>
+        </select>
+      </div>
+    </div>
+    <div class="weaving-note__writing">
+      <div id="grid" aria-hidden="true" class="weaving-note__grid"></div>
+      <textarea id="editor" aria-label="{{t:editor.body}}" spellcheck="false" autocapitalize="off" autocomplete="off" class="weaving-note__input"></textarea>
+    </div>
+  </section>
+</main>
+<aside class="read-aloud" aria-label="{{t:reading.title}}">
+  <div class="read-aloud__trigger">
+    <button id="read-start" type="button" aria-describedby="read-help" class="read-aloud__start"><span aria-hidden="true">▶</span> {{t:reading.start}}</button>
+    <span id="read-help" role="tooltip" class="read-aloud__help">{{t:reading.help}}</span>
+  </div>
+  <div id="read-controls" hidden class="read-aloud__controls">
+    <button id="read-pause" type="button">{{t:reading.pause}}</button>
+    <button id="read-stop" type="button">{{t:reading.stop}}</button>
+    <select id="read-rate" aria-label="{{t:reading.rate}}">
+      <option value="0.75">0.75×</option>
+      <option value="1" selected>1.0×</option>
+      <option value="1.25">1.25×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </div>
+  <span id="read-status" role="status" class="read-aloud__status"></span>
+</aside>
+<aside class="document-counts" aria-label="{{t:editor.statistics}}">
+  <span id="count" aria-label="{{t:editor.characterCount}}">{{t:editor.initialCharacterCount}}</span>
+  <span id="page-total">{{t:editor.initialPageCount}}</span>
+</aside>
+<input id="weaving-note-file" type="file" accept=".txt,text/plain" hidden>
+<p id="file-status" role="status" class="file-toolbar__status"></p>
+<dialog id="about-app" class="about-dialog dialog" aria-labelledby="about-name">
+  <header class="about-dialog__heading">
+    <h2 id="about-name"><img src="/weave-wordmark.svg" alt="{{t:app.name}}" width="96"></h2>
+    <form method="dialog">
+      <button class="button dialog__button about-dialog__close" aria-label="{{t:common.close}}" type="submit" autofocus>×</button>
+    </form>
+  </header>
+  <p class="about-dialog__tagline">{{t:about.tagline}}</p>
+  <p>{{t:about.intro}}</p>
+  <section class="about-dialog__section" aria-labelledby="about-data-title">
+    <h3 id="about-data-title">{{t:about.dataTitle}}</h3>
+    <p>{{t:about.dataStorage}}</p>
+    <p>{{t:about.dataSharing}}</p>
+  </section>
+  <section class="about-dialog__section" aria-labelledby="about-files-title">
+    <h3 id="about-files-title">{{t:about.filesTitle}}</h3>
+    <p>{{t:about.fileInstructions}}</p>
+    <p>{{t:about.fileContents}}</p>
+  </section>
+  <section class="about-dialog__section" aria-labelledby="about-license-title">
+    <h3 id="about-license-title">{{t:about.licenseTitle}}</h3>
+    <p>{{t:about.passageLicense}} <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener noreferrer">{{t:about.licenseLink}}</a></p>
+    <p>{{t:about.weavingNoteRights}}</p>
+  </section>
+  <section class="about-dialog__section about-dialog__section--updates" aria-labelledby="about-updates-title">
+    <h3 id="about-updates-title">{{t:about.updates}}</h3>
+    <div id="about-update-list" role="region" aria-labelledby="about-updates-title" tabindex="0" class="about-dialog__updates"></div>
+  </section>
+</dialog>
+<dialog id="share-weaving-note" class="dialog share-dialog" aria-labelledby="share-title">
+  <h2 id="share-title">{{t:share.title}}</h2>
+  <p>{{t:share.privacy}}</p>
+  <p>{{t:share.capacity}}</p>
+  <label class="share-dialog__appearance">
+    <input id="share-appearance" type="checkbox" checked>
+    <span>{{t:share.includeAppearance}}</span>
+  </label>
+  <input id="share-url" aria-label="{{t:share.link}}" readonly hidden class="share-dialog__url">
+  <p id="share-status" role="status" class="share-dialog__status"></p>
+  <form method="dialog">
+    <button type="submit" autofocus class="button dialog__button">{{t:common.close}}</button>
+    <button id="share-copy" class="button dialog__button share-dialog__copy button--primary" type="button" disabled>{{t:share.copy}}</button>
+  </form>
+</dialog>
+<dialog id="version-history" class="versions-dialog dialog" aria-labelledby="versions-title">
+  <header class="versions-dialog__heading">
+    <h2 id="versions-title">{{t:version.title}}</h2>
+    <form method="dialog"><button type="submit" autofocus class="button dialog__button">{{t:common.close}}</button></form>
+  </header>
+  <div class="versions-dialog__actions">
+    <button id="keep-version" type="button" class="button dialog__button button--primary">{{t:version.keep}}</button>
+    <button id="delete-all-versions" type="button" class="button dialog__button">{{t:version.deleteAll}}</button>
+  </div>
+  <p id="versions-status" role="status" class="versions-dialog__status"></p>
+  <div class="versions-dialog__content">
+    <div>
+      <p id="versions-empty">{{t:version.empty}}</p>
+      <ul id="versions-list" aria-label="{{t:version.saved}}" class="versions-dialog__list"></ul>
+    </div>
+    <section id="version-preview" aria-labelledby="version-preview-title" hidden>
+      <h3 id="version-preview-title" class="versions-dialog__preview-title"></h3>
+      <div id="version-text" role="region" aria-label="{{t:version.preview}}" tabindex="0" class="versions-dialog__text"></div>
+      <div class="versions-dialog__name-field">
+        <input id="version-name" aria-label="{{t:version.name}}" placeholder="{{t:version.optionalName}}" maxlength="60" class="versions-dialog__name">
+        <button id="save-version-name" type="button" class="button dialog__button">{{t:version.saveName}}</button>
+      </div>
+      <div class="versions-dialog__actions">
+        <button id="delete-version" type="button" class="button dialog__button">{{t:common.delete}}</button>
+        <button id="restore-version" type="button" class="button dialog__button">{{t:version.restore}}</button>
+      </div>
+    </section>
+  </div>
+  <section id="version-confirmation" aria-labelledby="version-confirmation-message" hidden class="versions-dialog__confirmation">
+    <p id="version-confirmation-message"></p>
+    <div class="versions-dialog__actions">
+      <button id="cancel-version-action" type="button" class="button dialog__button">{{t:common.cancel}}</button>
+      <button id="confirm-version-action" type="button" class="button dialog__button button--primary"></button>
+    </div>
+  </section>
+  <footer>
+    <p>{{t:version.storageHelp}}</p>
+  </footer>
+</dialog>
+<dialog id="new-weaving-note" class="dialog" aria-labelledby="new-title" aria-describedby="new-description">
+  <h2 id="new-title">{{t:file.newTitle}}</h2>
+  <p id="new-description">{{t:file.newWarning}}</p>
+  <form method="dialog">
+    <button value="cancel" autofocus class="button dialog__button">{{t:common.cancel}}</button>
+    <button id="save-before-new" type="button" class="button dialog__button">{{t:file.saveBody}}</button>
+    <button class="button dialog__button button--primary" value="clear">{{t:file.confirmNew}}</button>
+  </form>
+</dialog>
+<dialog id="replace-weaving-note" class="dialog" aria-labelledby="replace-title">
+  <h2 id="replace-title">{{t:file.replaceTitle}}</h2>
+  <p>{{t:file.replaceWarning}}</p>
+  <form method="dialog">
+    <button value="cancel" autofocus class="button dialog__button">{{t:common.cancel}}</button>
+    <button id="backup-weaving-note" type="button" class="button dialog__button">{{t:file.backup}}</button>
+    <button class="button dialog__button button--primary" value="replace">{{t:file.replace}}</button>
+  </form>
+</dialog>
+<dialog id="settings-panel" aria-labelledby="settings-title" class="settings-panel">
+  <div class="settings-panel__heading">
+    <h2 id="settings-title">{{t:settings.title}}</h2>
+    <form method="dialog">
+      <button class="settings-panel__close" type="submit" aria-label="{{t:settings.close}}" autofocus>
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+          <path d="M7 7l10 10M17 7 7 17"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+  <fieldset>
+    <legend>{{t:editor.paper}}</legend>
+    <label class="settings-panel__colors" for="paper-color">
+      <span>{{t:settings.paperColor}}</span>
+      <span class="settings-panel__color-field">
+        <span class="settings-panel__swatch settings-panel__swatch--paper" aria-hidden="true"></span>
+        <select id="paper-color">
+          <option value="#FFFFFF">{{t:color.white}}</option>
+          <option value="#FFFAF0">{{t:color.cream}}</option>
+          <option value="#F5F1E6">{{t:color.ivory}}</option>
+          <option value="#F2F3F4">{{t:color.lightGray}}</option>
+        </select>
+      </span>
+    </label>
+    <label class="settings-panel__colors" for="grid-color">
+      <span>{{t:settings.gridColor}}</span>
+      <span class="settings-panel__color-field">
+        <span class="settings-panel__swatch settings-panel__swatch--grid" aria-hidden="true"></span>
+        <select id="grid-color">
+          <option value="#FF6262">{{t:color.red}}</option>
+          <option value="#BD8177">{{t:color.maroon}}</option>
+          <option value="#76A58E">{{t:color.green}}</option>
+          <option value="#00A4FF">{{t:color.blue}}</option>
+          <option value="#8B9299">{{t:color.gray}}</option>
+          <option value="#AA9068">{{t:color.tan}}</option>
+          <option value="#9747FF">{{t:color.purple}}</option>
+        </select>
+      </span>
+    </label>
+    <label class="settings-panel__colors" for="font-scale">
+      <span>{{t:settings.fontSize}}</span>
+      <span class="settings-panel__color-field">
+        <select id="font-scale">
+          <option value="1">{{t:size.large}}</option>
+          <option value="0.9" selected>{{t:size.medium}}</option>
+          <option value="0.8">{{t:size.small}}</option>
+        </select>
+      </span>
+    </label>
+    <label class="settings-panel__setting">
+      <span>{{t:settings.paperTexture}}</span>
+      <input type="checkbox" id="paper-texture" role="switch" checked>
+    </label>
+    <label class="settings-panel__setting">
+      <span>{{t:settings.inkBleed}}</span>
+      <input type="checkbox" id="ink-bleed" role="switch" checked>
+    </label>
+  </fieldset>
+  <fieldset class="editor-only">
+    <legend>{{t:settings.writing}}</legend>
+    <div class="settings-panel__setting settings-panel__setting--with-help">
+      <div class="settings-panel__label">
+        <label for="paragraph-indent">{{t:settings.indent}}</label>
+        <button class="settings-panel__help-button" type="button" aria-label="{{t:settings.indentHelpLabel}}" popovertarget="paragraph-indent-help"><span aria-hidden="true">?</span></button>
+      </div>
+      <input type="checkbox" id="paragraph-indent" role="switch" checked>
+    </div>
+    <div class="settings-panel__help" id="paragraph-indent-help" popover aria-label="{{t:settings.indentGuide}}" role="note">
+      <div class="settings-panel__help-content"><p>{{t:settings.indentHelp}}</p></div>
+    </div>
+    <div class="settings-panel__setting settings-panel__setting--with-help">
+      <div class="settings-panel__label">
+        <label for="skip-wrap-space">{{t:settings.wrapSpace}}</label>
+        <button class="settings-panel__help-button" type="button" aria-label="{{t:settings.wrapSpaceHelpLabel}}" popovertarget="skip-wrap-space-help"><span aria-hidden="true">?</span></button>
+      </div>
+      <input type="checkbox" id="skip-wrap-space" role="switch" checked>
+    </div>
+    <div class="settings-panel__help" id="skip-wrap-space-help" popover aria-label="{{t:settings.wrapSpaceGuide}}" role="note">
+      <div class="settings-panel__help-content"><p>{{t:settings.wrapSpaceHelp}}</p></div>
+    </div>
+    <div class="settings-panel__setting settings-panel__setting--with-help">
+      <div class="settings-panel__label">
+        <label for="auto-punctuation">{{t:settings.punctuation}}</label>
+        <button class="settings-panel__help-button" type="button" aria-label="{{t:settings.punctuationHelpLabel}}" popovertarget="auto-punctuation-help"><span aria-hidden="true">?</span></button>
+      </div>
+      <input type="checkbox" id="auto-punctuation" role="switch" checked>
+    </div>
+    <div class="settings-panel__help" id="auto-punctuation-help" popover aria-label="{{t:settings.punctuationGuide}}" role="note">
+      <div class="settings-panel__help-content"><p>{{t:settings.punctuationHelp}}</p></div>
+    </div>
+    <div class="settings-panel__setting settings-panel__setting--with-help">
+      <div class="settings-panel__label">
+        <label for="pack-characters">{{t:settings.pack}}</label>
+        <button class="settings-panel__help-button" type="button" aria-label="{{t:settings.packHelpLabel}}" popovertarget="pack-characters-help"><span aria-hidden="true">?</span></button>
+      </div>
+      <input type="checkbox" id="pack-characters" role="switch" checked>
+    </div>
+    <div class="settings-panel__help" id="pack-characters-help" popover aria-label="{{t:settings.packGuide}}" role="note">
+      <div class="settings-panel__help-content"><p>{{t:settings.packHelpStart}} <code>3.14</code>{{t:settings.packExampleJoin}} <code>3. | 14</code>{{t:settings.packHelpEnd}}</p></div>
+    </div>
+    <div class="settings-panel__setting settings-panel__setting--with-help">
+      <div class="settings-panel__label">
+        <label for="keep-parentheses">{{t:settings.parentheses}}</label>
+        <button class="settings-panel__help-button" type="button" aria-label="{{t:settings.parenthesesHelpLabel}}" popovertarget="keep-parentheses-help"><span aria-hidden="true">?</span></button>
+      </div>
+      <input type="checkbox" id="keep-parentheses" role="switch" checked>
+    </div>
+    <div class="settings-panel__help" id="keep-parentheses-help" popover aria-label="{{t:settings.parenthesesGuide}}" role="note">
+      <div class="settings-panel__help-content"><p><code>{{t:settings.parenthesesExample}}</code>{{t:settings.parenthesesHelp}}</p></div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend><span class="editor-only">{{t:settings.editing}}</span><span class="reader-only">{{t:settings.reading}}</span></legend>
+    <div class="settings-panel__setting settings-panel__setting--with-help editor-only">
+      <div class="settings-panel__label">
+        <label for="show-wrap-spaces">{{t:settings.showWrapSpace}}</label>
+        <button class="settings-panel__help-button" type="button" aria-label="{{t:settings.showWrapSpaceHelpLabel}}" popovertarget="show-wrap-spaces-help"><span aria-hidden="true">?</span></button>
+      </div>
+      <input type="checkbox" id="show-wrap-spaces" role="switch" checked>
+    </div>
+    <div class="settings-panel__help editor-only" id="show-wrap-spaces-help" popover aria-label="{{t:settings.showWrapSpaceGuide}}" role="note">
+      <div class="settings-panel__help-content"><p>{{t:settings.showWrapSpaceHelp}}</p></div>
+    </div>
+    <label class="settings-panel__colors" for="read-voice">
+      <span>{{t:settings.voice}}</span>
+      <span class="settings-panel__color-field">
+        <select id="read-voice" class="read-aloud__voice">
+          <option value="">{{t:settings.defaultVoice}}</option>
+        </select>
+      </span>
+    </label>
+    <label class="settings-panel__setting editor-only">
+      <span>{{t:settings.caretBlink}}</span>
+      <input type="checkbox" id="caret-blink" role="switch" checked>
+    </label>
+    <div class="settings-panel__setting settings-panel__setting--with-help editor-only">
+      <div class="settings-panel__label">
+        <label for="autosave">{{t:settings.autosave}}</label>
+        <button class="settings-panel__help-button" id="autosave-help-button" type="button" aria-label="{{t:settings.autosaveHelpLabel}}" popovertarget="autosave-help"><span aria-hidden="true">?</span></button>
+      </div>
+      <input type="checkbox" id="autosave" role="switch" checked>
+    </div>
+    <div class="settings-panel__help editor-only" id="autosave-help" popover aria-label="{{t:settings.autosaveGuide}}" role="note">
+      <div class="settings-panel__help-content">
+        <p>{{t:settings.autosaveHelp}}</p>
+        <p>{{t:settings.autosaveOffHelp}}</p>
+      </div>
+    </div>
+    <p id="save-state" class="settings-panel__save-state editor-only" role="status"></p>
+    <label class="settings-panel__setting editor-only">
+      <span>{{t:settings.writingSound}}</span>
+      <input type="checkbox" id="writing-sound" role="switch" checked>
+    </label>
+  </fieldset>
+</dialog>
+<section id="find-panel" role="search" aria-label="{{t:find.title}}" hidden class="find-panel">
+  <div class="find-panel__field">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10.5" cy="10.5" r="5.75"/><path d="m15 15 5 5"/></svg>
+    <input id="find-query" type="search" aria-label="{{t:find.input}}" placeholder="{{t:find.title}}" autocomplete="off" spellcheck="false" class="find-panel__query">
+    <span id="find-count" role="status" class="find-panel__count"></span>
+    <button id="find-prev" type="button" aria-label="{{t:find.previous}}" title="{{t:find.previousShortcut}}">↑</button>
+    <button id="find-next" type="button" aria-label="{{t:find.next}}" title="{{t:find.nextShortcut}}">↓</button>
+    <button id="find-close" type="button" aria-label="{{t:find.close}}" title="{{t:find.closeShortcut}}">×</button>
+  </div>
+</section>
+</body>
+</html>

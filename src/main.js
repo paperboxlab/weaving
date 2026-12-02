@@ -1,0 +1,11 @@
+import './styles/main.css';
+import './editor/editor-controller.js';
+import './features/header.js';
+import './features/writing-sound.js';
+import './features/find.js';
+import './features/settings.js';
+import './features/share.js';
+import './features/files.js';
+import './features/versions.js';
+import './features/read-aloud.js';
+import './features/about.js';

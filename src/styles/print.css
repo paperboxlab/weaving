@@ -1,0 +1,53 @@
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+@media print {
+  :root,
+  :root.paper-texture {
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .site-header,
+  .weaving-note__heading,
+  .weaving-note__input,
+  .read-aloud,
+  .document-counts,
+  .file-toolbar__status,
+  .find-panel,
+  dialog {
+    display: none !important;
+  }
+  main,
+  .weaving-note {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .weaving-note__grid {
+    display: block;
+  }
+  .weaving-note__page {
+    --page-padding: 4mm;
+    --line-gap: 1mm;
+    background: var(--paper-color) !important;
+    break-inside: avoid;
+    break-after: page;
+  }
+  .weaving-note__page:last-child {
+    break-after: auto;
+  }
+  .weaving-note__cell.weaving-note__cell--selected,
+  .weaving-note__cell.weaving-note__cell--found,
+  .weaving-note__cell.weaving-note__cell--reading {
+    background: transparent;
+  }
+  .weaving-note__cell.weaving-note__cell--wrap-space {
+    background-image: none;
+  }
+  .weaving-note__cell.weaving-note__cell--caret::before {
+    display: none;
+  }
+}

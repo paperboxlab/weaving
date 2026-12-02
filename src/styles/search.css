@@ -1,0 +1,216 @@
+.find-panel {
+  position: fixed;
+  z-index: 10;
+  inset-block-start: 29dvh;
+  inset-inline: 0;
+  width: min(610px, calc(100% - 32px));
+  margin-inline: auto;
+  border: 1px solid #cbbbad;
+  border-radius: 15px;
+  background: var(--paper-color);
+  box-shadow: 0 16px 52px #37281f42, 0 2px 8px #37281f1a;
+}
+.find-panel__field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: 8px 10px;
+}
+.find-panel__field svg {
+  flex: none;
+  color: #78584c;
+}
+.find-panel__query {
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+  font-size: 1.1rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+.find-panel__query::-webkit-search-cancel-button {
+  display: none;
+}
+.find-panel__count {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: #6c514b;
+}
+.find-panel__field button {
+  flex: none;
+  border: 0;
+  border-radius: 6px;
+  min-width: 27px;
+  min-height: 32px;
+  color: inherit;
+  background: color-mix(in srgb, var(--paper-color), var(--page-ink) 10%);
+  cursor: pointer;
+  font: inherit;
+}
+.find-panel__field button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.find-panel__field button:focus-visible {
+  outline: 2px solid #8e443c;
+}
+
+/* Texture adapted from Paper & paper making (1856),
+   Wellcome Library / Internet Archive, public domain. */
+:root.paper-texture,
+:root.paper-texture .settings-panel {
+  --paper-wash: color-mix(in srgb, var(--paper-color) 58%, transparent);
+  background-image: linear-gradient(var(--paper-wash), var(--paper-wash)),
+    url('paper-grain.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+:root.paper-texture {
+  background-attachment: fixed;
+}
+:root.paper-texture .weaving-note__page {
+  background-color: transparent;
+}
+
+:root.ink-bleed .weaving-note__row {
+  position: relative;
+  --ink-edge: color-mix(in srgb, var(--grid-color) 38%, transparent);
+  --ink-fade: color-mix(in srgb, var(--grid-color) 12%, transparent);
+}
+:root.ink-bleed .weaving-note__row::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -1.6px;
+  height: 1.4px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 8%,
+    var(--ink-fade) 13%,
+    var(--ink-edge) 16%,
+    transparent 21%,
+    transparent 54%,
+    var(--ink-edge) 61%,
+    var(--ink-fade) 67%,
+    transparent 73%
+  );
+}
+:root.ink-bleed .weaving-note__row:nth-of-type(3n + 2)::after {
+  inset-block-start: auto;
+  inset-block-end: -1.6px;
+  transform: scaleX(-1);
+}
+:root.ink-bleed .weaving-note__row:nth-of-type(3n)::after {
+  transform: scaleX(0.7);
+}
+:root.ink-bleed
+  .weaving-note__row:nth-of-type(odd)
+  .weaving-note__cell:nth-child(7n + 3):not(:last-child)::after,
+:root.ink-bleed
+  .weaving-note__row:nth-of-type(even)
+  .weaving-note__cell:nth-child(5n + 2):not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block: 0;
+  width: 1px;
+  background: linear-gradient(
+    transparent 12%,
+    var(--ink-fade) 22%,
+    var(--ink-edge) 34%,
+    transparent 49%,
+    transparent 68%,
+    var(--ink-fade) 84%,
+    transparent 95%
+  );
+  pointer-events: none;
+}
+:root.ink-bleed .weaving-note__row:nth-of-type(even) .weaving-note__cell::after {
+  transform: scaleY(-1);
+}
+
+.settings-panel__setting--with-help {
+  cursor: default;
+}
+.settings-panel__label {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.settings-panel__label label {
+  cursor: pointer;
+}
+.settings-panel__help-button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--control-ink-inverse);
+  font: inherit;
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: default;
+}
+.settings-panel__help-button span {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #686d70;
+}
+.settings-panel__help {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--help-background);
+  color: var(--control-ink-inverse);
+  box-shadow: 0 7px 22px #20232559;
+  font-size: 0.8rem;
+  overflow: visible;
+}
+.settings-panel__help::after {
+  content: '';
+  position: absolute;
+  left: var(--help-arrow);
+  width: 10px;
+  height: 10px;
+  background: var(--help-background);
+  transform: translateX(-50%) rotate(45deg);
+}
+.settings-panel__help[data-side='above']::after {
+  bottom: -4px;
+}
+.settings-panel__help[data-side='below']::after {
+  top: -4px;
+}
+.settings-panel__help-content {
+  padding: 10px 12px;
+  max-height: var(--help-max-height);
+  overflow: auto;
+}
+.settings-panel__help p {
+  margin: 0;
+}
+.settings-panel__help p + p {
+  margin-top: 8px;
+}
+.settings-panel__save-state {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: var(--control-muted);
+}
+.settings-panel__save-state:empty {
+  margin: 0;
+}

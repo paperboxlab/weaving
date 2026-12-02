@@ -1,0 +1,62 @@
+.share-dialog__appearance {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-end: 12px;
+  font-size: 0.9rem;
+}
+.share-dialog__appearance input {
+  accent-color: var(--control-ink);
+}
+.share-dialog__url {
+  box-sizing: border-box;
+  margin-block-end: 12px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--control-divider);
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.share-dialog__status {
+  min-block-size: 1.5em;
+  margin: 0 0 4px;
+}
+.dialog .share-dialog__copy:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.shared-weaving-note :is(.weaving-note__heading, .file-toolbar__button, .document-counts) {
+  display: none;
+}
+.shared-weaving-note:has(.weaving-note[hidden]) .read-aloud {
+  display: none;
+}
+.settings-panel .reader-only,
+.shared-weaving-note .settings-panel .editor-only {
+  display: none;
+}
+.shared-weaving-note .settings-panel .reader-only {
+  display: inline;
+}
+.file-toolbar__new-link {
+  padding: 9px 12px;
+  border: 1px solid var(--frame-color);
+  border-radius: 7px;
+  text-decoration: none;
+  background: var(--paper-color);
+  color: inherit;
+  font-size: 0.85rem;
+  pointer-events: auto;
+}
+.weaving-note__shared-status {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: var(--control-muted);
+}
+@media print {
+  .weaving-note__shared-status {
+    display: none;
+  }
+}

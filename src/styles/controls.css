@@ -1,0 +1,41 @@
+.button {
+  font: inherit;
+  font-size: 0.85rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dialog {
+  width: min(430px, calc(100% - 32px));
+  padding: 20px;
+  border: 1px solid var(--frame-color);
+  border-radius: 9px;
+  background: var(--paper-color);
+  color: inherit;
+}
+.dialog::backdrop {
+  background: #362c2944;
+}
+.dialog h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.dialog p {
+  font-size: 0.9rem;
+}
+.dialog form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 6px;
+}
+.dialog__button {
+  padding: 6px 10px;
+  border: 1px solid var(--frame-color);
+  border-radius: 5px;
+  background: transparent;
+}
+.dialog .button--primary {
+  background: #713d36;
+  color: var(--control-ink-inverse);
+}

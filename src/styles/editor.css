@@ -1,0 +1,240 @@
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 8px clamp(8px, 4vw, 40px) 76px;
+}
+.weaving-note {
+  padding: clamp(10px, 4vw, 36px);
+  border: 1px solid var(--frame-color);
+}
+.weaving-note__heading {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.weaving-note__start {
+  margin-inline-end: auto;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--control-muted);
+  font: inherit;
+  font-size: 0.825rem;
+  text-align: start;
+  cursor: pointer;
+}
+.weaving-note__start:hover {
+  text-decoration: underline;
+}
+.weaving-note__grid.weaving-note__grid--sample .weaving-note__cell {
+  color: color-mix(in srgb, currentColor 55%, var(--paper-color));
+}
+.document-counts {
+  position: fixed;
+  z-index: 8;
+  inset-block-end: var(--floating-bottom);
+  inset-inline-end: var(--floating-right);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper-color);
+  box-shadow: 0 2px 12px #0002;
+  color: var(--control-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.document-counts span + span::before {
+  content: '·';
+  margin-inline-end: 10px;
+}
+.weaving-note__writing {
+  position: relative;
+}
+.weaving-note__grid {
+  --cell-highlight: #ff0;
+  container-type: inline-size;
+  display: grid;
+  gap: 22px;
+  cursor: text;
+  user-select: none;
+}
+.weaving-note__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.weaving-note__controls label {
+  font-size: 0.825rem;
+}
+select {
+  font: inherit;
+  font-size: 0.825rem;
+  color: inherit;
+  background: #fffaf0;
+  border: 1px solid #b9988c;
+  padding: 5px;
+  border-radius: 4px;
+}
+.weaving-note__format {
+  background: transparent;
+  border-color: var(--frame-color);
+}
+.weaving-note__page {
+  --page-padding: clamp(9px, 3vw, 30px);
+  --line-gap: clamp(4px, 1vw, 10px);
+  --line-height: calc((100cqi - 2 * var(--page-padding) - 2px) / var(--columns) / 1.08 + 2px);
+  display: grid;
+  grid-template-rows: 22px repeat(var(--rows), var(--line-height));
+  gap: var(--line-gap);
+  block-size: calc(
+    var(--rows) * (var(--line-height) + var(--line-gap)) + 22px + 2 * var(--page-padding)
+  );
+  overflow: hidden;
+  padding: var(--page-padding);
+  background: var(--paper-color);
+}
+.weaving-note__page-number {
+  display: flex;
+  align-items: baseline;
+  align-self: end;
+  justify-self: end;
+  gap: 4px;
+  font: 0.8rem Georgia, serif;
+  color: #111;
+}
+.weaving-note__page-label {
+  font-size: 0.68rem;
+  font-style: italic;
+}
+.weaving-note__page-value {
+  font-size: 1rem;
+  font-family: var(--weaving-note-font);
+  min-width: 42px;
+  padding-inline: 5px;
+  border-block-end: 1px solid currentColor;
+  text-align: end;
+}
+.weaving-note__row {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  border: 1px solid var(--grid-color);
+}
+.weaving-note__cell {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-inline-end: 1px solid var(--grid-color);
+  border-inline-end-color: color-mix(in srgb, var(--grid-color) 84%, var(--paper-color));
+  font-family: var(--weaving-note-font);
+  font-size: calc(clamp(10px, var(--character-size), 28px) * var(--font-scale));
+  line-height: 1;
+  white-space: pre;
+  font-variant-ligatures: none;
+}
+.weaving-note__cell:last-child {
+  border-inline-end: 0;
+}
+.weaving-note__cell.weaving-note__cell--selected {
+  background: var(--cell-highlight);
+}
+.weaving-note__cell.weaving-note__cell--packed,
+.weaving-note__cell.weaving-note__cell--numeric {
+  font-size: calc(clamp(9px, calc(var(--character-size) * 0.8), 23px) * var(--font-scale));
+}
+.weaving-note__cell.weaving-note__cell--caret::before {
+  content: '';
+  position: absolute;
+  inset: 16% auto 16% 12%;
+  width: 2px;
+  background: #000;
+}
+:root.caret-blink .weaving-note__cell.weaving-note__cell--caret::before {
+  animation: weaving-note-caret-blink 1.1s step-end infinite;
+}
+@keyframes weaving-note-caret-blink {
+  0% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.caret-blink .weaving-note__cell.weaving-note__cell--caret::before {
+    animation: none;
+  }
+}
+
+.weaving-note__cell.weaving-note__cell--caret-inner::before {
+  inset-inline-start: calc(var(--caret-position, 50%) - 1px);
+}
+.weaving-note__cell.weaving-note__cell--punct-open {
+  justify-items: end;
+  padding-inline-end: 16%;
+}
+.weaving-note__cell.weaving-note__cell--punct-close,
+.weaving-note__cell.weaving-note__cell--punct-low {
+  justify-items: start;
+  padding-inline-start: 17%;
+}
+.weaving-note__cell.weaving-note__cell--punct-low {
+  align-items: end;
+  padding-block-end: 13%;
+}
+.weaving-note__mark {
+  position: absolute;
+  z-index: 0;
+  inset-inline-end: 5%;
+  inset-block-end: 9%;
+  font-size: 0.64em;
+  pointer-events: none;
+}
+.weaving-note__mark.weaving-note__mark--raised {
+  inset-block: 12% auto;
+}
+.weaving-note__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* The grid handles line wrapping. The native input only holds the source text. */
+  white-space: pre;
+  overflow-wrap: normal;
+  font-size: 16px;
+  resize: none;
+}
+@media (max-width: 480px) {
+  .weaving-note__heading {
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+}
+
+.weaving-note__cell.weaving-note__cell--found {
+  background: var(--cell-highlight);
+}
+
+.weaving-note__cell.weaving-note__cell--reading {
+  background: #cce8ff;
+}
+.weaving-note__writing:has(.weaving-note__input[readonly])
+  .weaving-note__cell.weaving-note__cell--caret::before {
+  display: none;
+}
+.file-toolbar__button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}

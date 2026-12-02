@@ -1,0 +1,118 @@
+.site-header__mark {
+  min-width: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.about-dialog {
+  width: min(540px, calc(100% - 32px));
+  max-block-size: calc(100dvh - 32px);
+  overflow: auto;
+  padding: clamp(20px, 5vw, 32px);
+}
+.about-dialog__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.about-dialog__heading img {
+  display: block;
+  width: 96px;
+  height: auto;
+}
+.dialog .about-dialog__close {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+.about-dialog p {
+  line-height: 1.65;
+}
+.about-dialog .about-dialog__tagline {
+  margin: 16px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.about-dialog__section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--frame-color);
+}
+.about-dialog__section h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+.about-dialog__section p {
+  margin: 6px 0 0;
+}
+.about-dialog__section a {
+  color: inherit;
+}
+@media (min-width: 601px) and (min-height: 641px) {
+  .about-dialog__updates {
+    max-block-size: 12rem;
+    overflow-y: auto;
+  }
+}
+.about-dialog__date {
+  margin: 0;
+  color: var(--control-muted);
+  font-size: 0.8rem;
+}
+.about-dialog__update + .about-dialog__update {
+  margin-top: 14px;
+}
+.about-dialog__section--updates ul {
+  margin: 8px 0 0;
+  padding-inline-start: 1.3em;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 400px) {
+  :root:not(.shared-weaving-note) .site-header {
+    flex-wrap: wrap;
+  }
+  :root:not(.shared-weaving-note) .file-toolbar {
+    position: static;
+    flex: 0 0 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+}
+
+.about-dialog {
+  transform: translateY(12px);
+  opacity: 0;
+  transition: transform var(--settings-motion) ease-in-out,
+    opacity var(--settings-motion) ease-in-out;
+}
+.about-dialog::backdrop {
+  background: var(--panel-backdrop);
+  opacity: 0;
+  transition: opacity var(--settings-motion) ease-in-out;
+}
+.about-dialog[open]:not(.about-dialog--closing) {
+  transform: translateY(0);
+  opacity: 1;
+}
+.about-dialog[open]:not(.about-dialog--closing)::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .about-dialog[open]:not(.about-dialog--closing) {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  .about-dialog[open]:not(.about-dialog--closing)::backdrop {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-dialog,
+  .about-dialog::backdrop {
+    transition: none;
+  }
+}
