@@ -112,6 +112,38 @@ test('공유 링크로 읽은 원고는 수신자의 자동저장 원고를 덮�
   await expect(sharedEditor).toHaveValue('별도로 편집 중인 원고');
 });
 
+test('공유 원고의 꺾쇠 제목과 본문을 이어서 읽는다', async ({ page, context }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: '아무 칸이나 눌러 글을 시작하세요' }).click();
+  const draft = '<제목>\n\n본문을 읽습니다.';
+  await page.getByRole('textbox', { name: '원고지 본문' }).fill(draft);
+  await page.getByRole('button', { name: '공유', exact: true }).click();
+  const link = page.getByRole('textbox', { name: '공유 링크' });
+  await expect(link).toHaveValue(/#share=/);
+
+  const reader = await context.newPage();
+  await reader.addInitScript(() => {
+    const spoken = [];
+    Object.defineProperty(window, 'speechSynthesis', {
+      value: {
+        getVoices: () => [],
+        addEventListener() {},
+        speak(utterance) {
+          spoken.push(utterance.text);
+          document.documentElement.dataset.spoken = JSON.stringify(spoken);
+          queueMicrotask(() => utterance.onend());
+        },
+      },
+    });
+  });
+  await reader.goto(await link.inputValue());
+  const editor = reader.getByRole('textbox', { name: '원고지 본문' });
+  await expect(editor).toHaveValue(draft);
+  await reader.getByRole('button', { name: '읽기', exact: false }).click();
+  const spoken = JSON.stringify(['제목', '본문을 읽습니다.']);
+  await expect(reader.locator('html')).toHaveAttribute('data-spoken', spoken);
+});
+
 test('공유 분량 안내와 원고지가 같은 기준으로 글자 수를 센다', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: '아무 칸이나 눌러 글을 시작하세요' }).click();

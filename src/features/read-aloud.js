@@ -65,8 +65,11 @@ import { sharedWeavingNote } from './share-mode.js';
   }
 
   function speechChunks(text, from) {
+    const title = from === 0 && /^<([^<>\r\n]+)>(?=\r?\n|$)/u.exec(text);
+    // Keep the original offsets for the reading highlight.
+    const spokenText = title ? ` ${title[1]} ${text.slice(title[0].length)}` : text;
     const chunks = [];
-    for (const { segment, index } of sentenceSegmenter.segment(text)) {
+    for (const { segment, index } of sentenceSegmenter.segment(spokenText)) {
       let rest = segment.trim();
       let start = from + index + segment.length - segment.trimStart().length;
       while (rest.length > 160) {
