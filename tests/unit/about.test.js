@@ -18,7 +18,10 @@ it('엮다 소개를 열고 닫기 버튼으로 닫는다', async () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     await user.click(screen.getByRole('button', { name: t('about.open') }));
     expect(screen.getByRole('dialog', { name: t('app.name') })).toBe(dialog);
-    expect(screen.getByRole('heading', { name: t('about.updates') })).toBeTruthy();
+    const sourceLink = screen.getByRole('link', { name: t('about.sourceLink') });
+    expect(sourceLink.href).toBe('https://github.com/paperboxlab/weaving');
+    const updatesLink = screen.getByRole('link', { name: t('about.updates') });
+    expect(updatesLink.href).toBe('https://github.com/paperboxlab/weaving/blob/main/CHANGELOG.md');
     await user.click(screen.getByRole('button', { name: t('common.close') }));
     expect(screen.queryByRole('dialog')).toBeNull();
   } finally {

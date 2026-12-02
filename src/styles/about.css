@@ -48,29 +48,9 @@
 .about-dialog__section p {
   margin: 6px 0 0;
 }
-.about-dialog__section a {
+.about-dialog a {
   color: inherit;
 }
-@media (min-width: 601px) and (min-height: 641px) {
-  .about-dialog__updates {
-    max-block-size: 12rem;
-    overflow-y: auto;
-  }
-}
-.about-dialog__date {
-  margin: 0;
-  color: var(--control-muted);
-  font-size: 0.8rem;
-}
-.about-dialog__update + .about-dialog__update {
-  margin-top: 14px;
-}
-.about-dialog__section--updates ul {
-  margin: 8px 0 0;
-  padding-inline-start: 1.3em;
-  font-size: 0.9rem;
-}
-
 @media (max-width: 400px) {
   :root:not(.shared-weaving-note) .site-header {
     flex-wrap: wrap;

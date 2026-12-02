@@ -52,7 +52,8 @@ Vitest와 DOM Testing Library로 원고지 배치 규칙, 저장, 화면 동작�
 | `src/storage/` | 원고와 버전의 브라우저 저장 |
 | `src/styles/` | BEM 컴포넌트 스타일, 공통 버튼과 모달, 인쇄 스타일 |
 | `src/i18n/ko.json` | 한국어 UI 문구 |
-| `src/i18n/ko/` | 시작 화면 예시 산문과 업데이트 소식 |
+| `src/i18n/ko/` | 시작 화면 예시 산문 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 업데이트 소식 |
 | `tests/` | Vitest 및 Playwright 테스트 |
 
 ## 예시 산문과 저작권

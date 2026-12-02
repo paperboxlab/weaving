@@ -88,6 +88,14 @@
   </header>
   <p class="about-dialog__tagline">{{t:about.tagline}}</p>
   <p>{{t:about.intro}}</p>
+  <p>{{t:about.projectNote}}</p>
+  <p>
+    <a href="https://github.com/paperboxlab/weaving" target="_blank"
+      rel="noopener noreferrer">{{t:about.sourceLink}}</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/paperboxlab/weaving/blob/main/CHANGELOG.md" target="_blank"
+      rel="noopener noreferrer">{{t:about.updates}}</a>
+  </p>
   <section class="about-dialog__section" aria-labelledby="about-data-title">
     <h3 id="about-data-title">{{t:about.dataTitle}}</h3>
     <p>{{t:about.dataStorage}}</p>
@@ -102,10 +110,6 @@
     <h3 id="about-license-title">{{t:about.licenseTitle}}</h3>
     <p>{{t:about.passageLicense}} <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener noreferrer">{{t:about.licenseLink}}</a></p>
     <p>{{t:about.weavingNoteRights}}</p>
-  </section>
-  <section class="about-dialog__section about-dialog__section--updates" aria-labelledby="about-updates-title">
-    <h3 id="about-updates-title">{{t:about.updates}}</h3>
-    <div id="about-update-list" role="region" aria-labelledby="about-updates-title" tabindex="0" class="about-dialog__updates"></div>
   </section>
 </dialog>
 <dialog id="share-weaving-note" class="dialog share-dialog" aria-labelledby="share-title">

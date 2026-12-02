@@ -181,5 +181,7 @@
   "about.passageLicense": "시작 화면의 예시 산문은 출처를 표시하면 복제하거나 각색할 수 있습니다.",
   "about.licenseLink": "CC BY 4.0 저작자표시",
   "about.weavingNoteRights": "사용자가 작성한 원고의 권리는 각 작성자에게 있습니다.",
+  "about.projectNote": "엮다는 Paper Box Lab의 무료 프로젝트입니다.",
+  "about.sourceLink": "개발 소스 보기",
   "about.updates": "업데이트 소식"
 }
