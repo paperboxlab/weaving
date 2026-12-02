@@ -21,6 +21,33 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Add Web Analytics to the deployment
+        if: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN != '' }}
+        env:
+          SITE_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+
+          const token = process.env.SITE_TOKEN;
+          if (!/^[a-f0-9]{32}$/i.test(token)) throw new Error('Invalid Cloudflare site token');
+
+          const beacon = JSON.stringify({ token, spa: false });
+          const snippet = `<script>
+          if (!location.hash.startsWith('#share=')) {
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+            script.setAttribute('data-cf-beacon', '${beacon}');
+            document.body.append(script);
+          }
+          </script>`;
+
+          const file = 'dist/index.html';
+          const html = readFileSync(file, 'utf8');
+          if (!html.includes('</body>')) throw new Error('Missing closing body tag');
+          writeFileSync(file, html.replace('</body>', `${snippet}\n</body>`));
+          NODE
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
