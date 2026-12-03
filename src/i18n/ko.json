@@ -1,5 +1,6 @@
 {
-  "app.description": "원고지 한 칸에 한 글자씩. 문장이 한 줄씩 쌓이는 재미를 느껴 보세요.",
+  "app.description": "원고지 위에 한 칸씩 글을 써 보세요. 100자·200자·400자 용지를 고르고, 원고를 TXT로 저장하거나 읽기 전용 링크로 공유할 수 있어요.",
+  "app.previewImageAlt": "원고지 격자 위에 엮다 로고와 온라인 원고지 문구",
   "app.name": "엮다",
   "app.pageTitle": "엮다 — 온라인 원고지",
   "file.toolbar": "원고 파일",
